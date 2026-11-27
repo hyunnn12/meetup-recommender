@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    # 접속할 DB 주소. 띄운 PostgreSQL(localhost:5432)의 meetup DB
+    url: jdbc:postgresql://localhost:5432/meetup
+    # dokcer-compose.yml에 적은 값과 똑같아야 된다.
+    username: meetup
+    password: meetup

@@ -1,0 +1,12 @@
+spring:
+  profiles:
+    default: local          # 프로필을 지정하지 않으면 local로 실행
+  jpa:
+    hibernate:
+      # 테이블은 Flyway가 만들고, JPA는 "엔티티와 테이블이 맞는지" 검사만 한다.
+      ddl-auto: validate
+      # DB 연결을 요청이 끝날 때까지 붙잡아 두지 않게 한다.
+    open-in-view: false
+  flyway:
+    # 서버가 켜질 때 Flyway가 SQL 파일을 자동 실행
+    enabled: true

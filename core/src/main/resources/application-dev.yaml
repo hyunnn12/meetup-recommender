@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    # 접속할 DB 주소. 띄운 PostgreSQL(localhost:5432)의 meetup DB
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}	

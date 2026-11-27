@@ -1,0 +1,28 @@
+# 띄울 프로그램 목록 (여기서는 postgres, redis 두개)
+services:
+  postgres:
+    # PostgreSQL 17에 벡터 검색 기능(pgvector)이 미리 들어 있는 이미지. RAG 단계에서 DB를 바꿀 필요가 없도록 처음부터 이걸 쓴다.
+    image: pgvector/pgvector:pg17
+    # 컨테이너에 붙이는 이름.나중에 명령어로 접속할 때 쓴다.
+    container_name: meetup-postgres
+    # DB 이름, 사용자, 비밀번호. 컨테이너가 처음 만들어질 때 이 값으로 DB를 생성
+    environment:
+      POSTGRES_DB: meetup
+      POSTGRES_USER: meetup
+      POSTGRES_PASSWORD: meetup
+    # 내 PC의 5432번 포트 -> 컨테이너의 5432번 포트로 연결. 그래서 Spring이 localhost:5432로 접속할 수 있음
+    ports:
+      - "5432:5432"
+    # DB 데이터를 컨테이너 밖에 저장. 컨테이너를 꺼도 데이터가 남음.
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    # Redis 7의 가벼운 버전 (지금은 띄워만 놓고 나중에 다시 제대로)
+    image: redis:7-alpine
+    container_name: meetup-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres-data:
