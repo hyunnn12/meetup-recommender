@@ -3,6 +3,8 @@ services:
   postgres:
     # PostgreSQL 17에 벡터 검색 기능(pgvector)이 미리 들어 있는 이미지. RAG 단계에서 DB를 바꿀 필요가 없도록 처음부터 이걸 쓴다.
     image: pgvector/pgvector:pg17
+    # 도커가 켜질 때 컨테이너도 자동으로 켜지도록
+    restart: unless-stopped
     # 컨테이너에 붙이는 이름.나중에 명령어로 접속할 때 쓴다.
     container_name: meetup-postgres
     # DB 이름, 사용자, 비밀번호. 컨테이너가 처음 만들어질 때 이 값으로 DB를 생성
@@ -20,6 +22,7 @@ services:
   redis:
     # Redis 7의 가벼운 버전 (지금은 띄워만 놓고 나중에 다시 제대로)
     image: redis:7-alpine
+    restart: unless-stopped
     container_name: meetup-redis
     ports:
       - "6379:6379"
