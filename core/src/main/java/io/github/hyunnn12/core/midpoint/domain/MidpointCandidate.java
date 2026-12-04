@@ -1,6 +1,7 @@
 package io.github.hyunnn12.core.midpoint.domain;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import io.github.hyunnn12.core.meetup.domain.Meetup;
@@ -62,5 +63,9 @@ public class MidpointCandidate {
 		travelTimes.add(new TravelTime(this, origin, minutes));
 		this.totalMinutes += minutes;
 		this.maxMinutes = Math.max(this.maxMinutes, minutes);
+	}
+	
+	public List<TravelTime> getTravelTimes() {
+		return Collections.unmodifiableList(travelTimes);
 	}
 }

@@ -3,6 +3,7 @@ package io.github.hyunnn12.core.meetup.domain;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -84,5 +85,9 @@ public class Meetup {
 	
 	public void changeStatus(MeetupStatus next) {
 		this.status = next;
+	}
+	
+	public List<Origin> getOrigins() {
+		return Collections.unmodifiableList(origins);
 	}
 }

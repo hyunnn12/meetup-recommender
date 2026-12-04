@@ -5,3 +5,6 @@ spring:
     # dokcer-compose.yml에 적은 값과 똑같아야 된다.
     username: meetup
     password: meetup
+  logging:
+    level:
+      org.hibernate.SQL: debug

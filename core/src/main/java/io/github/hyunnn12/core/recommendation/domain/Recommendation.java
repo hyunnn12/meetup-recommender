@@ -2,6 +2,7 @@ package io.github.hyunnn12.core.recommendation.domain;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.hibernate.annotations.JdbcTypeCode;
@@ -71,5 +72,9 @@ public class Recommendation {
 	public void addPlace(String externalPlaceId, String name, String placeCategory, double lat, double lng, String reason) {
 		short rank = (short) (places.size() + 1);	// 1위, 2위, 3위 ...
 		places.add(new RecommendedPlace(this, rank, externalPlaceId, name, placeCategory, lat, lng, reason));
+	}
+	
+	public List<RecommendedPlace> getPlaces() {
+		return Collections.unmodifiableList(places);
 	}
 }
