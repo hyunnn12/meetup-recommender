@@ -10,3 +10,6 @@ spring:
   flyway:
     # 서버가 켜질 때 Flyway가 SQL 파일을 자동 실행
     enabled: true
+  kakao:
+    rest-api-key: ${KAKAO_REST_API_KEY:}
+    base-url: https://dapi.kakao.com
