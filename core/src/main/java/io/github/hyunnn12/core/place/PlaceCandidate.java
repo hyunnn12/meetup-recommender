@@ -1,3 +1,5 @@
+// 우리가 쓰기 좋게 정리한 장소 정보
+
 package io.github.hyunnn12.core.place;
 
 public record PlaceCandidate(

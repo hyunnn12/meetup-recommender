@@ -1,3 +1,5 @@
+// 카카오 JSON을 모양 그대로 받음
+
 package io.github.hyunnn12.core.place.kakao;
 
 import java.util.List;

@@ -1,3 +1,5 @@
+// 환경변수의 카카오 키를 Java가 쓸 수 있게 담아 둠
+
 package io.github.hyunnn12.core.place.kakao;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
